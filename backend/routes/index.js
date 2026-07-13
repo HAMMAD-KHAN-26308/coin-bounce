@@ -43,4 +43,8 @@ router.post("/comment", auth, commentController.create);
 // read comment by blog id
 router.get("/comment/:id", auth, commentController.getById);
 
+// delete comment
+router.delete("/comment/:id", auth, commentController.delete);
+
+
 module.exports = router;

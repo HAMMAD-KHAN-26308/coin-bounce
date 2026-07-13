@@ -22,6 +22,7 @@ const errorHandler = (error, req, res, next) => {
     data.message = error.message;
   }
 
+
   return res.status(status).json(data);
 };
 module.exports = errorHandler;

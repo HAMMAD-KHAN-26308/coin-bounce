@@ -6,8 +6,7 @@ const JWTService = require("../services/JWTService");
 const RefreshToken = require("../models/token");
 const token = require("../models/token");
 
-const passwordPattern =
-  /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$/;
+const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,25}$/;
 
 const authController = {
   async register(req, res, next) {
@@ -183,7 +182,7 @@ const authController = {
   },
 
   async logout(req, res, next) {
-    console.log(req);
+    console.log(req.user);
     // 1.delete refresh token from db
     const { refreshToken } = req.cookies;
 
