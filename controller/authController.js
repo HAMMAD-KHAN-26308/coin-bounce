@@ -2,9 +2,11 @@ const Joi = require("joi");
 const User = require("../models/user");
 const bcrypt = require("bcrypt");
 const UserDTO = require("../dto/user");
+const fs = require("fs");
 const JWTService = require("../services/JWTService");
 const RefreshToken = require("../models/token");
 const token = require("../models/token");
+const { BACKEND_SERVER_PATH } = require("../config/index");
 
 const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,25}$/;
 
@@ -17,6 +19,7 @@ const authController = {
       email: Joi.string().email().required(),
       password: Joi.string().pattern(passwordPattern).required(),
       confirmPassword: Joi.ref("password"),
+      photo: Joi.string().required(),
     });
 
     const { error } = userRegisterSchema.validate(req.body);
@@ -26,7 +29,25 @@ const authController = {
       return next(error);
     }
     // 3. if email or username is already registerd -> return an error
-    const { username, name, email, password } = req.body;
+    const { username, author, name, email, password, photo } = req.body;
+
+    const extension =
+      photo.match(/^data:image\/(png|jpg|jpeg);base64,/)?.[1] || "png";
+
+    // read as buffer
+    const buffer = Buffer.from(
+      photo.replace(/^data:image\/(png|jpg|jpeg);base64,/, ""),
+      "base64",
+    );
+
+    // allot a random name
+    const imagePath = `${Date.now()}-${author}.${extension}`;
+    // save locally
+    try {
+      fs.writeFileSync(`storage/${imagePath}`, buffer);
+    } catch (error) {
+      return next(error);
+    }
 
     try {
       const emailInUse = await User.exists({ email });
@@ -67,6 +88,7 @@ const authController = {
         email,
         name,
         password: hashedPassword,
+        photoPath: `${BACKEND_SERVER_PATH}/storage/${imagePath}`,
       });
 
       user = await userToRegister.save();
