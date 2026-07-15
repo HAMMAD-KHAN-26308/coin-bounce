@@ -6,7 +6,7 @@ const auth = require("../middlewares/auth");
 const blogController = require("../controller/blogController");
 const commentController = require("../controller/commentController");
 const comment = require("../models/comment");
-
+const updatecomment = require("../controller/authController");
 //user
 
 //register
@@ -48,5 +48,9 @@ router.put("/comment/:id", auth, commentController.update);
 
 // delete comment
 router.delete("/comment/:id", auth, commentController.delete);
+
+router.put("/profile", auth, authController.updateprofile);
+
+router.put("/password", auth, authController.changePassword);
 
 module.exports = router;
