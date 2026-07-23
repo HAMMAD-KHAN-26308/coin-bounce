@@ -1,10 +1,10 @@
 const dotenv = require("dotenv").config();
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5000;
 const MONGODB_CONNECTION_STRING = process.env.MONGODB_CONNECTION_STRING;
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
 const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET;
-const BACKEND_SERVER_PATH = process.env.BACKEND_SERVER_PATH;
+const BACKEND_SERVER_PATH = process.env.BACKEND_SERVER_PATH || "http://localhost:5000";
 
 module.exports = {
   PORT,

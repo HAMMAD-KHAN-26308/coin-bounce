@@ -9,6 +9,15 @@ const userSchema = new Schema(
     email: { type: String, required: true },
     password: { type: String, required: true },
     photoPath: { type: String },
+    // 🔥 Yeh 2 naye fields add karein
+    resetToken: {
+      type: String,
+      default: null,
+    },
+    resetTokenExpiry: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true },
 );
